@@ -1,0 +1,18 @@
+name = "daily-games-club"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# The page itself. Served by env.ASSETS.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# The shared game list. Create it with:
+#   npx wrangler kv namespace create GAMES
+# then put the id it prints below.
+[[kv_namespaces]]
+binding = "GAMES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Secrets, set separately (never committed):
+#   npx wrangler secret put OWNER_PASSWORD
